@@ -10,7 +10,7 @@ from tokenizer import make_tokenizer
 load_dotenv()
 
 LLM_MODEL      = "llama3.2:3b"
-EMBED_MODEL    = "llama3.2:1b"
+EMBED_MODEL    = "nomic-embed-text"
 WORKING_DIR    = "rag_storage"
 
 
@@ -23,7 +23,7 @@ def build_rag() -> LightRAG:
     )
 
     embed_func = EmbeddingFunc(
-        embedding_dim=2048, 
+        embedding_dim=768, 
         max_token_size=8192,
         func=partial(ollama_embed.func, embed_model=EMBED_MODEL),
     )
