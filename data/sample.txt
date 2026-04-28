@@ -1,0 +1,82 @@
+PeerLink - Offline Peer-to-Peer File Sharing App
+
+1. Project Overview
+PeerLink is an Android application that enables offline peer-to-peer file sharing over a local Wi-Fi network. Each device acts as both a client and server, allowing direct communication without internet access.
+
+2. Features
+- Offline file sharing using Wi-Fi
+- Peer-to-peer communication (no central server)
+- File listing from connected peers
+- Multi-peer chunk-based downloading
+- Retry mechanism for failed transfers
+- Optional secure communication using SSL/TLS
+- Public shared folder system
+
+3. System Architecture
+PeerLink follows a layered architecture:
+
+UI Layer
+↓
+Peer Manager
+↓
+Networking Layer (TCP / TLS sockets)
+↓
+Chunk Download Manager
+↓
+File Manager
+↓
+Local Storage (PublicShare folder)
+
+4. Networking Protocol
+- Primary protocol: TCP sockets
+- Optional secure mode: TLS (SSL over TCP)
+- Port-based communication (default: 5000)
+- Supports commands:
+  - LIST_FILES
+  - GET_FILE
+  - GET_CHUNK
+
+5. File Chunking Algorithm
+- Files are divided into fixed-size chunks (e.g., 1MB)
+- Each chunk is transferred independently
+- Supports parallel downloads from multiple peers
+- Chunks are merged after download completion
+
+6. Multi-Peer Download Strategy
+- Round-robin distribution of chunks across peers
+- Parallel downloading using threads/coroutines
+- Retry mechanism if a peer fails
+- Load balancing by limiting connections per peer
+
+7. Data Flow
+1. Discover peers on the same network
+2. Request file list from peer
+3. Select file to download
+4. Split file into chunks
+5. Download chunks from multiple peers
+6. Merge chunks into final file
+
+8. Technology Stack
+- Language: Kotlin
+- Platform: Android Studio
+- Networking: TCP / SSL sockets
+- Concurrency: Kotlin Coroutines
+- Storage: Android File System
+
+9. Security
+- Optional TLS encryption
+- Username/password authentication (optional)
+- Read-only mode for safe sharing
+
+10. Optimization Techniques
+- Chunk-based transfer for faster downloads
+- Parallel connections
+- Retry mechanism
+- Adaptive chunk size (optional)
+
+11. Future Enhancements
+- Automatic peer discovery (UDP broadcast)
+- QR-based device connection
+- Resume interrupted downloads
+- File preview support
+- UI improvements using Material Design
